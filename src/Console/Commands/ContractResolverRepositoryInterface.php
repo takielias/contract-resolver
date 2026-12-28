@@ -8,8 +8,11 @@ use Symfony\Component\Console\Input\InputOption;
 class ContractResolverRepositoryInterface extends GeneratorCommand
 {
     protected $name = 'cr:make-repo-interface';
+
     protected $type = 'Interface';
+
     protected static $defaultName = 'cr:make-repo-interface';
+
     protected $description = 'Create a new Repository Interface';
 
     protected function getStub(): string
@@ -21,7 +24,7 @@ class ContractResolverRepositoryInterface extends GeneratorCommand
     {
         return file_exists($customPath = $this->laravel->basePath(trim($stub, '/')))
             ? $customPath
-            : __DIR__ . $stub;
+            : __DIR__.$stub;
     }
 
     protected function getDefaultNamespace($rootNamespace): string
@@ -37,7 +40,7 @@ class ContractResolverRepositoryInterface extends GeneratorCommand
     {
         $name = trim($this->argument('name'));
 
-        if (!str_ends_with($name, 'RepositoryInterface')) {
+        if (! str_ends_with($name, 'RepositoryInterface')) {
             $name .= 'RepositoryInterface';
         }
 

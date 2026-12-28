@@ -14,8 +14,6 @@ class ContractResolverServiceProvider extends ServiceProvider
 {
     /**
      * Perform post-registration booting of services.
-     *
-     * @return void
      */
     public function boot(): void
     {
@@ -28,12 +26,10 @@ class ContractResolverServiceProvider extends ServiceProvider
 
     /**
      * Register any package services.
-     *
-     * @return void
      */
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/contract-resolver.php', 'contract-resolver');
+        $this->mergeConfigFrom(__DIR__.'/../config/contract-resolver.php', 'contract-resolver');
 
         // Register the service the package provides.
         $this->app->singleton('contract-resolver', function ($app) {
@@ -74,7 +70,7 @@ class ContractResolverServiceProvider extends ServiceProvider
      */
     private function bindContracts(Filesystem $filesystem, string $contractsPath, string $implementationPath): void
     {
-        if (!$filesystem->isDirectory($contractsPath)) {
+        if (! $filesystem->isDirectory($contractsPath)) {
             return;
         }
 
@@ -82,10 +78,10 @@ class ContractResolverServiceProvider extends ServiceProvider
 
         foreach ($files as $file) {
             $contractNamespace = $this->extractNamespace($file->getPathname());
-            $contractClass = $contractNamespace . "\\" . $file->getFilenameWithoutExtension();
+            $contractClass = $contractNamespace.'\\'.$file->getFilenameWithoutExtension();
 
             // Ensure class existence and interface nature
-            if (!interface_exists($contractClass)) {
+            if (! interface_exists($contractClass)) {
                 continue;
             }
 
@@ -113,7 +109,7 @@ class ContractResolverServiceProvider extends ServiceProvider
         }
 
         // Remove interface suffix
-        return preg_replace('/' . preg_quote($interfaceSuffix, '/') . '$/', '', $implementationClass);
+        return preg_replace('/'.preg_quote($interfaceSuffix, '/').'$/', '', $implementationClass);
     }
 
     /**
@@ -123,6 +119,7 @@ class ContractResolverServiceProvider extends ServiceProvider
     {
         $contents = file_get_contents($filePath);
         preg_match('/namespace\s+(.*);/', $contents, $matches);
+
         return trim($matches[1] ?? '');
     }
 
@@ -138,8 +135,6 @@ class ContractResolverServiceProvider extends ServiceProvider
 
     /**
      * Register the package's artisan commands.
-     *
-     * @return void
      */
     private function registerCommands(): void
     {
@@ -154,14 +149,12 @@ class ContractResolverServiceProvider extends ServiceProvider
 
     /**
      * Console-specific booting.
-     *
-     * @return void
      */
     protected function bootForConsole(): void
     {
         // Publishing the configuration file.
         $this->publishes([
-            __DIR__ . '/../config/contract-resolver.php' => config_path('contract-resolver.php'),
+            __DIR__.'/../config/contract-resolver.php' => config_path('contract-resolver.php'),
         ], 'contract-resolver.config');
     }
 }

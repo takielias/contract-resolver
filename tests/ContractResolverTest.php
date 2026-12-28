@@ -189,7 +189,7 @@ class ContractResolverTest extends TestCase
         // Mock the command interaction
         $this->artisan('cr:make')
             ->expectsChoice('What do you want to create ?', ['Repository'], [
-                'Service', 'Repository', 'All'
+                'Service', 'Repository', 'All',
             ])
             ->expectsQuestion('What is the name ?', 'TestProduct')
             ->assertExitCode(0);
@@ -203,7 +203,7 @@ class ContractResolverTest extends TestCase
     {
         $this->artisan('cr:make')
             ->expectsChoice('What do you want to create ?', ['Service'], [
-                'Service', 'Repository', 'All'
+                'Service', 'Repository', 'All',
             ])
             ->expectsQuestion('What is the name ?', 'TestProduct')
             ->assertExitCode(0);
@@ -217,7 +217,7 @@ class ContractResolverTest extends TestCase
     {
         $this->artisan('cr:make')
             ->expectsChoice('What do you want to create ?', ['All'], [
-                'Service', 'Repository', 'All'
+                'Service', 'Repository', 'All',
             ])
             ->expectsQuestion('What is the name ?', 'TestProduct')
             ->assertExitCode(0);
@@ -241,7 +241,7 @@ class ContractResolverTest extends TestCase
         ];
 
         foreach ($dirs as $dir) {
-            if (!file_exists($dir)) {
+            if (! file_exists($dir)) {
                 mkdir($dir, 0775, true);
                 // Ensure writable permissions for DDEV
                 chmod($dir, 0775);
@@ -259,14 +259,14 @@ class ContractResolverTest extends TestCase
         // The commands look for stubs relative to their own location: __DIR__. $stub
         // Since we're testing, we need to place stubs where the actual commands would find them
         $packageRoot = dirname(dirname(__DIR__)); // Go up from tests/ to package root
-        $stubsPath = $packageRoot . '/src/Console/Commands/stubs';
+        $stubsPath = $packageRoot.'/src/Console/Commands/stubs';
 
-        if (!file_exists($stubsPath)) {
+        if (! file_exists($stubsPath)) {
             mkdir($stubsPath, 0755, true);
         }
 
         // Repository interface stub
-        file_put_contents($stubsPath . '/repository.interface.stub',
+        file_put_contents($stubsPath.'/repository.interface.stub',
             '<?php declare(strict_types=1);
 
 namespace {{ namespace }};
@@ -277,7 +277,7 @@ interface {{ class }}
 }');
 
         // Repository stub
-        file_put_contents($stubsPath . '/repository.stub',
+        file_put_contents($stubsPath.'/repository.stub',
             '<?php declare(strict_types=1);
 
 namespace {{ namespace }};
@@ -291,7 +291,7 @@ class {{ class }}  implements {{ class }}Interface
 }');
 
         // Service interface stub
-        file_put_contents($stubsPath . '/service.interface.stub',
+        file_put_contents($stubsPath.'/service.interface.stub',
             '<?php  declare(strict_types=1);
 
 namespace {{ namespace }};
@@ -303,7 +303,7 @@ interface {{ class }}
 ');
 
         // Service stub
-        file_put_contents($stubsPath . '/service.stub',
+        file_put_contents($stubsPath.'/service.stub',
             '<?php declare(strict_types=1);
 
 namespace {{ namespace }};
@@ -363,13 +363,13 @@ class InvalidInterface
 
     private function cleanupGeneratedFiles()
     {
-        $filesystem = new Filesystem();
+        $filesystem = new Filesystem;
 
         $paths = [
             app_path('Contracts'),
             app_path('Repositories'),
             app_path('Services'),
-            dirname(__DIR__, 2) . '/src/Console/Commands/stubs',
+            dirname(__DIR__, 2).'/src/Console/Commands/stubs',
         ];
 
         foreach ($paths as $path) {

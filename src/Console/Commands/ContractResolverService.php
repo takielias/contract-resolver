@@ -9,8 +9,11 @@ use Symfony\Component\Console\Input\InputOption;
 class ContractResolverService extends GeneratorCommand
 {
     protected $name = 'cr:make-service';
+
     protected $type = 'Service';
+
     protected static $defaultName = 'cr:make-service';
+
     protected $description = 'Create a new Service';
 
     protected function getStub(): string
@@ -22,20 +25,20 @@ class ContractResolverService extends GeneratorCommand
     {
         $parts = explode('\\', trim($this->argument('name')));
         $namespace = implode('\\', array_slice($parts, 0, -1));
-        $model = Str::studly(Str::replace("Service", "", end($parts)));
+        $model = Str::studly(Str::replace('Service', '', end($parts)));
 
         // Get contract path from config
         $contractBasePath = config('contract-resolver.paths.contracts.services', 'App\Contracts\Services');
         $contractBasePath = str_replace([app_path(), '/'], ['App', '\\'], $contractBasePath);
 
         $serviceContractsNamespace = $contractBasePath;
-        if (!empty($namespace)) {
-            $serviceContractsNamespace .= "\\" . $namespace;
+        if (! empty($namespace)) {
+            $serviceContractsNamespace .= '\\'.$namespace;
         }
 
         $replacements = [
-            "{{ camelName }}" => Str::camel($model),
-            "{{ serviceContractsNamespace }}" => $serviceContractsNamespace,
+            '{{ camelName }}' => Str::camel($model),
+            '{{ serviceContractsNamespace }}' => $serviceContractsNamespace,
         ];
 
         return str_replace(array_keys($replacements), array_values($replacements), parent::buildClass($name));
@@ -45,7 +48,7 @@ class ContractResolverService extends GeneratorCommand
     {
         return file_exists($customPath = $this->laravel->basePath(trim($stub, '/')))
             ? $customPath
-            : __DIR__ . $stub;
+            : __DIR__.$stub;
     }
 
     protected function getDefaultNamespace($rootNamespace): string
@@ -60,7 +63,7 @@ class ContractResolverService extends GeneratorCommand
     {
         $name = trim($this->argument('name'));
 
-        if (!str_ends_with($name, 'Service')) {
+        if (! str_ends_with($name, 'Service')) {
             $name .= 'Service';
         }
 

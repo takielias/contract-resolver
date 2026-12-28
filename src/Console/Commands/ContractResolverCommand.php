@@ -24,7 +24,9 @@ class ContractResolverCommand extends Command
 
     // Constants for the types
     public const string TYPE_REPOSITORY = 'Repository';
+
     public const string TYPE_SERVICE = 'Service';
+
     public const string TYPE_ALL = 'All';
 
     /**
@@ -41,7 +43,7 @@ class ContractResolverCommand extends Command
             $allowMultipleSelections = true
         );
 
-        $name = Str::studly($this->ask("What is the name ?", 'Product'));
+        $name = Str::studly($this->ask('What is the name ?', 'Product'));
 
         foreach ($types as $type) {
             switch ($type) {
@@ -74,7 +76,6 @@ class ContractResolverCommand extends Command
         $this->call('cr:make-service-interface', ['name' => $name]);
         $this->call('cr:make-service', ['name' => $name]);
     }
-
 
     protected function createAll($name): void
     {

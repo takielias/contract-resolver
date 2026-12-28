@@ -8,8 +8,11 @@ use Symfony\Component\Console\Input\InputOption;
 class ContractResolverServiceInterface extends GeneratorCommand
 {
     protected $name = 'cr:make-service-interface';
+
     protected $type = 'Interface';
+
     protected static $defaultName = 'cr:make-service-interface';
+
     protected $description = 'Create a new Service Interface';
 
     protected function getStub(): string
@@ -21,7 +24,7 @@ class ContractResolverServiceInterface extends GeneratorCommand
     {
         return file_exists($customPath = $this->laravel->basePath(trim($stub, '/')))
             ? $customPath
-            : __DIR__ . $stub;
+            : __DIR__.$stub;
     }
 
     protected function getDefaultNamespace($rootNamespace): string
@@ -36,7 +39,7 @@ class ContractResolverServiceInterface extends GeneratorCommand
     {
         $name = trim($this->argument('name'));
 
-        if (!str_ends_with($name, 'ServiceInterface')) {
+        if (! str_ends_with($name, 'ServiceInterface')) {
             $name .= 'ServiceInterface';
         }
 

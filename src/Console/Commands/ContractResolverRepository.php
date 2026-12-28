@@ -9,8 +9,11 @@ use Symfony\Component\Console\Input\InputOption;
 class ContractResolverRepository extends GeneratorCommand
 {
     protected $name = 'cr:make-repo';
+
     protected $type = 'Repository';
+
     protected static $defaultName = 'cr:make-repo';
+
     protected $description = 'Create a new Repository';
 
     protected function getStub(): string
@@ -31,12 +34,12 @@ class ContractResolverRepository extends GeneratorCommand
 
         // Construct repository contract namespace
         $repoContractsNamespace = $contractBasePath;
-        if (!empty($namespace)) {
-            $repoContractsNamespace .= "\\" . $namespace;
+        if (! empty($namespace)) {
+            $repoContractsNamespace .= '\\'.$namespace;
         }
 
         return str_replace(
-            ["{{ repoContractsNamespace }}"],
+            ['{{ repoContractsNamespace }}'],
             [$repoContractsNamespace],
             parent::buildClass($name)
         );
@@ -46,7 +49,7 @@ class ContractResolverRepository extends GeneratorCommand
     {
         return file_exists($customPath = $this->laravel->basePath(trim($stub, '/')))
             ? $customPath
-            : __DIR__ . $stub;
+            : __DIR__.$stub;
     }
 
     protected function getDefaultNamespace($rootNamespace): string
@@ -62,7 +65,7 @@ class ContractResolverRepository extends GeneratorCommand
     {
         $name = trim($this->argument('name'));
 
-        if (!str_ends_with($name, 'Repository')) {
+        if (! str_ends_with($name, 'Repository')) {
             $name .= 'Repository';
         }
 
